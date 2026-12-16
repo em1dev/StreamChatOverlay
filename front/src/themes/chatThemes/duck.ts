@@ -163,3 +163,31 @@ export const greenChatTheme:ChatTheme = {
   },
 };
 
+
+export const purpleChatTheme:ChatTheme = {
+  ...duckChatTheme,
+  header: {
+    ...duckChatTheme.header,
+    bg: '#e9d5f7',
+    text: '#320d59',
+    border: 'solid 0.25em #c09ffd',
+  },
+  content: {
+    ...duckChatTheme.content,
+    bg: '#fcf1ff',
+    mention: {
+      ...duckChatTheme.content.mention,
+      text: '#320d59',
+    },
+    reward: {
+      ...duckChatTheme.content.reward,
+      bg: '#e9d5f7',
+      text: '#320d59',
+    },
+    reply: {
+      ...duckChatTheme.content.reply,
+      bg: '#e9d5f7',
+      text: '#320d59',
+    },
+  },
+};

@@ -1,7 +1,7 @@
 import { centeredChatTheme, greenCenterTheme, pinkCenterTheme, redCenterTheme } from './chatThemes/centered';
 import { coffeeChatTheme } from './chatThemes/coffee';
 import { contrastChatTheme, contrastRedChatTheme } from './chatThemes/contrast';
-import { blueChatTheme, duckChatTheme, greenChatTheme, pinkChatTheme, redChatTheme } from './chatThemes/duck';
+import { blueChatTheme, duckChatTheme, greenChatTheme, pinkChatTheme, purpleChatTheme, redChatTheme } from './chatThemes/duck';
 import { floatingChatTheme } from './chatThemes/floating';
 import { ChatTheme } from './styled';
 
@@ -23,7 +23,7 @@ export const themeKeyWithDisplayName:Array<{
   { displayName: 'Fill', key: 'centered' },
 ];
 
-export const themeKeyMap: Record<ThemeKeys, 
+export const themeKeyMap: Record<ThemeKeys,
   Record<'default', ChatThemeVariant> &
   Record<string, ChatThemeVariant>
 > = {
@@ -35,6 +35,10 @@ export const themeKeyMap: Record<ThemeKeys,
     'pink': {
       theme: pinkChatTheme,
       displayColor: 'pink'
+    },
+    'purple': {
+      theme: purpleChatTheme,
+      displayColor: '#d79fff'
     },
     'blue': {
       theme: blueChatTheme,
@@ -49,19 +53,19 @@ export const themeKeyMap: Record<ThemeKeys,
       displayColor: '#2ebf2e'
     }
   },
-  'coffee': { 
-    'default': { 
+  'coffee': {
+    'default': {
       theme: coffeeChatTheme,
       displayColor: '#3b3432'
     }
   },
-  'floating': { 
+  'floating': {
     'default': {
       theme: floatingChatTheme,
       displayColor: 'transparent'
     }
   },
-  'contrast': { 
+  'contrast': {
     'default': {
       theme: contrastChatTheme ,
       displayColor: 'black'
@@ -71,7 +75,7 @@ export const themeKeyMap: Record<ThemeKeys,
       displayColor: 'white'
     },
   },
-  'centered': { 
+  'centered': {
     'default': {
       theme: centeredChatTheme,
       displayColor: '#94dbea'
