@@ -1,3 +1,4 @@
+import { logger } from '../../logger';
 import { ApiResponse, ChatEmote } from '../../types';
 
 interface SevenTVEmoteResponse {
@@ -9,9 +10,9 @@ interface SevenTVEmoteResponse {
 interface SevenTVUserEmoteResponse {
   id: string,
   username: string,
-  emote_set: {
+  emote_set?: {
     emotes: Array<SevenTVEmote>
-  }
+  } | null
 }
 
 interface SevenTVEmote {
@@ -35,21 +36,36 @@ interface SevenTVEmote {
   }
 }
 
+const getUserEmotes = async (userId: string): Promise<SevenTVEmote[]> => {
+  const resp = await fetchApi<SevenTVUserEmoteResponse>(`https://7tv.io/v3/users/twitch/${userId}`);
+  if (resp.error) {
+    logger.error(resp, `Error while fetching 7tv user emotes for ${userId}`);
+    return [];
+  }
+  return resp.data?.emote_set?.emotes ?? [];
+};
+
+const getGlobalEmotes = async (): Promise<SevenTVEmote[]> => {
+  const resp = await fetchApi<SevenTVEmoteResponse>('https://7tv.io/v3/emote-sets/global');
+  if (resp.error) {
+    logger.error(resp, 'Error while fetching 7tv global emotes for');
+    return [];
+  }
+  return resp?.data?.emotes ?? [];
+};
+
 const get7TVEmotes = async (userId: string) => {
-  const globalEmotes = (await fetchApi<SevenTVEmoteResponse>('https://7tv.io/v3/emote-sets/global'))?.data?.emotes ?? [];
-  const userEmotes = (await fetchApi<SevenTVUserEmoteResponse>(`https://7tv.io/v3/users/twitch/${userId}`))?.data?.emote_set.emotes ?? [];
+  const emoteRequest = await Promise.all([getGlobalEmotes(), getUserEmotes(userId)]);
 
-  const allEmotes = [...globalEmotes, ...userEmotes];
-
-  return allEmotes.map(e => ({
-    id: e.id,
+  return emoteRequest.flatMap(emotes => emotes.map(emote => ({
+    id: emote.id,
     type: '7TV',
-    code: e.name,
-    animated: e.data.animated,
-    url1x: 'http:' + e.data.host.url + '/' + e.data.host.files[0]?.name,
-    url2x: 'http:' + e.data.host.url + '/' + e.data.host.files[1]?.name,
-    url3x: 'http:' + e.data.host.url + '/' + e.data.host.files[2]?.name,
-  } satisfies ChatEmote));
+    code: emote.name,
+    animated: emote.data.animated,
+    url1x: 'http:' + emote.data.host.url + '/' + emote.data.host.files[0]?.name,
+    url2x: 'http:' + emote.data.host.url + '/' + emote.data.host.files[1]?.name,
+    url3x: 'http:' + emote.data.host.url + '/' + emote.data.host.files[2]?.name,
+  } satisfies ChatEmote)));
 };
 
 const fetchApi = async <T>(url:string):Promise<ApiResponse<T>> => {
@@ -59,8 +75,19 @@ const fetchApi = async <T>(url:string):Promise<ApiResponse<T>> => {
     })
   });
   if (!resp.ok) {
+    try {
+      const errorMsg = await resp.text();
+      return {
+        error: {
+          status: resp.status,
+          description: `7TV API error, ${errorMsg}`
+        }
+      };
+    } catch {
+      // handled with generic error
+    }
     return {
-      error: { status: resp.status, description: '7TV error' }
+      error: { status: resp.status, description: '7TV API error' }
     };
   }
 
