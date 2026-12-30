@@ -65,6 +65,7 @@ export class TokenStore {
     const tokenVerificationResp = await twitchApi.verifyToken(this._twitchCredentials.appToken);
     if (tokenVerificationResp.error) {
       logger.info(tokenVerificationResp, 'Expired app token...refreshing');
+      this._twitchCredentials = null;
       return await this.getTwitchCredentials();
     }
 
