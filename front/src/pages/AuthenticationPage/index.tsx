@@ -4,6 +4,7 @@ import { setAuthIsLoading, setToken } from '@/store/actions/authActions';
 import { Icon } from '@iconify/react';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router';
+import * as S from './styles';
 
 
 export const AuthenticationPage = () => {
@@ -37,9 +38,9 @@ export const AuthenticationPage = () => {
   }, [session, search, setSearch, isLoadingSession ]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+    <S.Container>
       <h2 style={{ fontWeight: 'inherit' }}>Logging in</h2>
-      <Icon fontSize={50} icon="eos-icons:loading" />
-    </div>
+      <Icon fontSize={50} icon="mingcute:loading-3-fill" />
+    </S.Container>
   );
 };
