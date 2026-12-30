@@ -38,11 +38,19 @@ interface SevenTVEmote {
 
 const getUserEmotes = async (userId: string): Promise<SevenTVEmote[]> => {
   const resp = await fetchApi<SevenTVUserEmoteResponse>(`https://7tv.io/v3/users/twitch/${userId}`);
-  if (resp.error) {
-    logger.error(resp, `Error while fetching 7tv user emotes for ${userId}`);
+  if (resp.data) {
+    return resp.data.emote_set?.emotes ?? [];
+  }
+
+  if (resp.error?.status == 404) {
+    // user does not have 7tv account
     return [];
   }
-  return resp.data?.emote_set?.emotes ?? [];
+
+  if (resp.error) {
+    logger.error(resp, `Error while fetching 7tv user emotes for ${userId}`);
+  }
+  return [];
 };
 
 const getGlobalEmotes = async (): Promise<SevenTVEmote[]> => {
