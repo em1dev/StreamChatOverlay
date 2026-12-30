@@ -30,6 +30,7 @@
 * BetterTTV, FFZ and 7TV integration
 * Font and size customization
 * Pronoun support via [pronouns.alejo.io](https://pr.alejo.io)
+* No generative AI
 
 # 💽 Backend
 

@@ -44,6 +44,7 @@ export const Landing = () =>
             <li>Font and size customization</li>
             <li>BetterTTV, FFZ and 7TV integration</li>
             <li>Pronoun support via pronouns.alejo</li>
+            <li>No generative AI</li>
           </ul>
 
           <S.ThemePickerContainer>
