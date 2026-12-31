@@ -43,7 +43,7 @@ export const Landing = () =>
             <li>Text to speech support</li>
             <li>Font and size customization</li>
             <li>BetterTTV, FFZ and 7TV integration</li>
-            <li>Pronoun support via pronouns.alejo</li>
+            <li>Pronoun support via pronouns.alejo.io</li>
             <li>No generative AI</li>
           </ul>
 
