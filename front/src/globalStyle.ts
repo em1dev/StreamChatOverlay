@@ -2,7 +2,7 @@ import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
   body {
-    font-family: 'Itim';
+    font-family: 'Itim', sans-serif;
     background-color: ${(props) => ( props.theme.page.colors.bg )};
     color: ${(props) => ( props.theme.page.colors.text )};
   }
